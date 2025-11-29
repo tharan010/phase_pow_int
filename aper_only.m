@@ -1,5 +1,4 @@
 %%
-% Suresh & Hussain 2023
 % Script to perform prestimulus power analysis using specparam to dissociate periodic and aperiodic mu oscillatory activity.
 % The script loads individual subject data, segments in prior to TMS onset, Hjorth transforms and decomposes neural spectral power
 % using specparam. Finally exports model parameters for statistical analysis.
@@ -42,7 +41,7 @@ for i = 1:length(sub)
                 cfg.trialdef.eventtype='Stimulus';
                 cfg.trialdef.eventvalue='A';
                 cfg.trialdef.prestim=0.510;
-                cfg.trialdef.poststim=-0.010; % sjh added negative, need to rerun / update figures / stats
+                cfg.trialdef.poststim=-0.010; 
                 cfg=ft_definetrial(cfg);
                 trl=cfg.trl;
                 data=ft_redefinetrial(cfg,all_raw);
@@ -67,7 +66,7 @@ for i = 1:length(sub)
                 freqs=[4:0.25:50];
                 sr=5000;
                 for trl=1:trialnum
-                    [pxx(:,trl),f]=pwelch(hjorth(:,trl),sr/2,[],freqs,sr); % updated sr/2 to sr (sjh), need to rerun and confirm -- ts changed back to sr due to length(hjorth)
+                    [pxx(:,trl),f]=pwelch(hjorth(:,trl),sr/2,[],freqs,sr); 
                 end
 
                 % apply fooof

@@ -5,8 +5,6 @@
 
 clc; clear;
 
-% sjh and ts checked on 2/13/2023 - all good 
-
 addpath(['C:\Users\ts39233.AUSTIN\Box\SMNP_Lab\script_library\toolboxes\fooof_mat-master\fooof_mat']);
 addpath(['C:\Users\ts39233.AUSTIN\Box\SMNP_Lab\script_library\toolboxes\fieldtrip-20201214\']);
 

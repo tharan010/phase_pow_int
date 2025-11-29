@@ -1,11 +1,8 @@
 %% 
-% Suresh & Hussain 2023
 % Extract phase angles
 % Script extracts phase angles for each phase accuracy
 % Plots polar histogram
 % Circular statistics - vtest, wwtest
-
-% sjh and ts checked together on 2/13/2023 - all good 
 
 clc; clear all;
 addpath('C:\Users\ts39233.AUSTIN\Box\SMNP_Lab\script_library\toolboxes\CircStat2012a');

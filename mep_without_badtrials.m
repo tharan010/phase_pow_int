@@ -1,8 +1,6 @@
-%% Suresh & Hussain 2023
+
 %% MEP Analysis (Skill + Phase)
 % Script to import, analyze and calculate peak-to-peak MEP amplitudes
-
-% sjh and ts checked together on 2/13/2023 - all good 
 
 % housekeeping
 clc;clearvars;
@@ -93,7 +91,7 @@ for i = 1:length(sub)
                 bad_mep=input('Enter bad trial indices: ');
 
                 %%
-%                 figure; % added by sjh to view full MEP trace within the selected window
+%                 figure; 
 %                 for trl=1:trialnum
 %                     subplot(5,5,trl);
 %                     plot(sig(:,trl)); hold on;
@@ -116,7 +114,7 @@ for i = 1:length(sub)
                 cfg.dftfreq=[30 60 90 120 150 180];
                 bkg_emg = ft_preprocessing(cfg,bemg);
 
-                %% % calculate mep amplitudes (sjh: removed conversion to mV for simplicity)
+                %% calculate mep amplitudes 
                 for trl=1:trialnum
                     mep_amplitude(trl)=max(mep_only(:,trl))-min(mep_only(:,trl)); % microvolts
                 end
@@ -135,20 +133,19 @@ for i = 1:length(sub)
 %                 bad_emg=find(bad_bkg==1);
                 bad_emg = [];
 
-                % identify meps that do not correlate with mean signal (added by sjh)
+                % identify meps that do not correlate with mean signal 
                 avg=mean(mep_only,2);
                 for trl=1:trialnum
                     rho(trl)=corr(mep_only(:,trl),avg,'tail','right');
                 end
                 bad_corr=find(rho<0.4);
         
-                % remove bad meps (added by sjh)
+                % remove bad meps 
                 all_bad=union(union(bad_emg,bad_corr),bad_mep);
                 mep_amplitude(all_bad)=nan;
                 bemg_val(all_bad)=nan; 
         
-                % combine all good meps into single structure (added by sjh)
-                mep{t}.phase{p}=mep_amplitude;
+                % combine all good meps into single structure 
                 all_mep(p,t)=mean(log(mep_amplitude)); % currently there is a natural log here to reduce positive skew of meps
                 mep{t}.bemg{p}=bemg_val;
 

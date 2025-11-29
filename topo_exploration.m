@@ -2,8 +2,6 @@
 
 clc; 
 clearvars;
-% addpath('/Users/sjh3726/Library/CloudStorage/Box-Box/SMNP_Lab/script_library/toolboxes/fieldtrip-20201214');
-% addpath('/Users/sjh3726/Library/CloudStorage/Box-Box/SMNP_Lab/script_library/functions/downloaded');
 addpath('/Users/ts39233.AUSTIN/Box/SMNP_Lab/script_library/toolboxes/fieldtrip-20201214');
 addpath('/Users/ts39233.AUSTIN/Box/SMNP_Lab/script_library/functions/downloaded');
 subjname = {'S1001','S1002','S1003','S1004','S1005','S1006','S1007','S1008','S1009','S1010' ,'S1011', 'S1012','S1013','S2001','S2002','S2003','S2004','S2005','S2006','S2007','S2008','S2009','S2010'};
@@ -74,7 +72,6 @@ for jjj=1:numel(subjname)
     cfg.layout=layout;
     
     cd ..
-    cd Sara_topoplots
     subplot(1,3,1); ft_topoplotER(cfg,avg{1}); % peak
     subplot(1,3,2); ft_topoplotER(cfg,avg{2}); % peak
     subplot(1,3,3); ft_topoplotER(cfg,avg{3}); % peak
@@ -97,7 +94,6 @@ trough=ft_timelockgrandaverage(cfg,trough_avg{:});
 random=ft_timelockgrandaverage(cfg,random_avg{:});
 
 cd ..
-cd Sara_topoplots
 
 save('PeakTopoplot.mat','peak_avg','-v7.3');
 save('TroughTopoplot.mat','trough_avg','-v7.3');

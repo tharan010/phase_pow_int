@@ -1,7 +1,4 @@
 function inst_phase = phase_accuracy(subID)
-
-    % sjh and ts checked on 2/13/2023 - all good 
-
     addpath('C:/Users/ts39233.AUSTIN/Box/SMNP_Lab/script_library/toolboxes/fieldtrip-20201214');
     addpath('C:/Users/ts39233.AUSTIN/Box/SMNP_Lab/script_library/functions/downloaded');
     targettime=15000; % samples = 5 samples per ms x 1000 x 6 = 30000 / 2 = 15000
