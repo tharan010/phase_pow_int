@@ -1,0 +1,1 @@
+This repository includes MATLAB scripts to analyze the relationship between sensorimotor mu phase and power on resting corticospinal excitability.
